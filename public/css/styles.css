@@ -1,0 +1,40 @@
+body {
+  background-color: #F1F3E0;
+  color: #778873;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1 {
+  background-color: #778873;
+  color: #F1F3E0;
+  padding: 16px;
+  text-align: center;
+}
+
+form {
+  background-color: #D2DCB6;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+input, select {
+  padding: 8px;
+}
+
+button {
+  background-color: #A1BC98;
+  color: #778873;
+  font-weight: bold;
+}
+
+footer {
+  background-color: #778873;
+  color: #F1F3E0;
+  margin-top: auto;
+  text-align: center;
+  padding: 10px;
+}

@@ -20,6 +20,25 @@
      <button>Search by Author</button>
    </form>
 
+   <form action="/searchByCategory">
+     <select name="category">
+       <% for (cat of categories) { %>
+         <option value="<%= cat.category %>"><%= cat.category %></option>
+       <% } %>
+     </select>
+     <button>Search by Category</button>
+   </form>
+
+<br>
+
+   <form action="/searchByLikes">
+     Likes between:
+     <input type="number" name="minLikes" min="0">
+     and
+     <input type="number" name="maxLikes" min="0">
+     <button>Search by Likes</button>
+   </form>
+
 
 
 <%- include("partials/footer.ejs") %>

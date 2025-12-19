@@ -22,12 +22,21 @@ const pool = mysql.createPool({
 
 //routes
 app.get('/', async (req, res) => {
-    let sql = `SELECT authorId, firstName, lastName
-               FROM q_authors
-               ORDER BY lastName`;
-    const [rows] = await pool.query(sql);
-    res.render("index", {"authors": rows});
+  // authors
+  let sqlAuthors = `SELECT authorId, firstName, lastName
+                    FROM q_authors
+                    ORDER BY lastName`;
+  const [authors] = await pool.query(sqlAuthors);
+
+  // categories
+  let sqlCategories = `SELECT DISTINCT category
+                       FROM q_quotes
+                       ORDER BY category`;
+  const [categories] = await pool.query(sqlCategories);
+
+  res.render("index", { authors, categories });
 });
+
 
 
 app.get('/searchByKeyword', async (req, res) => {
@@ -51,6 +60,39 @@ app.get('/searchByAuthor', async (req, res) => {
     let sqlParams = [userAuthorId];
     const [rows] = await pool.query(sql, sqlParams);
     res.render("results", {"quotes": rows});
+});
+
+app.get('/searchByCategory', async (req, res) => {
+  let userCategory = req.query.category;
+
+  let sql = `SELECT quote, authorId, firstName, lastName, category, likes
+             FROM q_quotes
+             NATURAL JOIN q_authors
+             WHERE category = ?`;
+
+  const [rows] = await pool.query(sql, [userCategory]);
+  res.render("results", { quotes: rows });
+});
+
+app.get('/searchByLikes', async (req, res) => {
+  let min = Number.parseInt(req.query.minLikes, 10);
+  let max = Number.parseInt(req.query.maxLikes, 10);
+
+  // defaults if blank or not a number
+  if (Number.isNaN(min)) min = 0;
+  if (Number.isNaN(max)) max = 2147483647; // big number fallback
+
+  // if user swaps them accidentally
+  if (min > max) [min, max] = [max, min];
+
+  let sql = `SELECT quote, authorId, firstName, lastName, category, likes
+             FROM q_quotes
+             NATURAL JOIN q_authors
+             WHERE likes BETWEEN ? AND ?
+             ORDER BY likes DESC`;
+
+  const [rows] = await pool.query(sql, [min, max]);
+  res.render("results", { quotes: rows });
 });
 
 app.get('/api/author/:id', async (req, res) => {
